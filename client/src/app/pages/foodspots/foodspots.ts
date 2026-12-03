@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {CommonModule} from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
 
 interface FoodSpot {
   _id: string;
@@ -20,6 +21,7 @@ interface FoodSpot {
 })
 export class FoodSpots implements OnInit {
   foodSpots: FoodSpot[] = [];
+  editingFoodSpot: FoodSpot | null = null;
   newFoodSpot = {
     name: '',
     location: '',
@@ -32,7 +34,17 @@ export class FoodSpots implements OnInit {
 
   apiUrl = 'http://localhost:3000/foodspots/api';
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    public auth: AuthService
+  ) {}
+
+  getAuthHeaders(): HttpHeaders {
+    const token = this.auth.getToken();
+    return new HttpHeaders({
+      Authorization: 'Bearer ' + (token || '')
+    });
+  }
 
   ngOnInit(): void {
     this.getFoodSpots();
@@ -50,7 +62,12 @@ export class FoodSpots implements OnInit {
   }
 
   addFoodSpot(): void {
-    this.http.post<FoodSpot>(this.apiUrl, this.newFoodSpot).subscribe({
+    this.http.post<FoodSpot>(this.apiUrl, 
+      this.newFoodSpot,
+      {
+        headers: this.getAuthHeaders()
+      }
+    ).subscribe({
       next: () => {
         this.getFoodSpots();
 
@@ -64,6 +81,49 @@ export class FoodSpots implements OnInit {
       },
       error: (error) => {
         console.error('Error adding food spot:', error);
+      }
+    });
+  }
+  startEdit(foodSpot: FoodSpot): void {
+    this.editingFoodSpot = { ...foodSpot };
+  }
+
+  saveEdit(): void {
+    if (!this.editingFoodSpot) {
+      return;
+    }
+
+    const id = this.editingFoodSpot._id;
+
+    this.http.put<FoodSpot>(`${this.apiUrl}/${id}`,
+      this.editingFoodSpot,
+      { headers: this.getAuthHeaders() }
+    ).subscribe({
+      next: () => {
+        this.getFoodSpots();
+
+        this.editingFoodSpot = null;
+      },
+      error: (error) => {
+        console.error('Error updating food spot:', error);
+      }
+    });
+  }
+  deleteFoodSpot(foodSpot: FoodSpot): void {
+    const confirmed = confirm(`Are you sure you want to delete ${foodSpot.name}?`);
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.http.delete(`${this.apiUrl}/${foodSpot._id}`, {
+      headers: this.getAuthHeaders() }
+    ).subscribe({
+      next: () => {
+        this.getFoodSpots();
+      },
+      error: (error) => {
+        console.error('Error deleting food spot:', error);
       }
     });
   }
