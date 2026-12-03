@@ -1,0 +1,69 @@
+var express = require('express');
+var mongoose = require('mongoose');
+var bcrypt = require('bcryptjs');
+var User = require('../models/user');
+
+var router = express.Router();
+
+router.post('/register', async function(req, res, next) {
+    try {
+        if (mongoose.connection.readyState !== 1) {
+            return res.status(503).json({
+                message: 'Database unavailable. Please try again later.'
+            });
+        }
+
+        var username = req.body.username;
+        var password = req.body.password;
+
+        if (typeof username !== 'string' ||
+            typeof password !== 'string') {
+            return res.status(400).json({
+                message: 'Username and password are required.'
+            });
+        }
+
+        username = username.trim().toLowerCase();
+
+        if (!/^[a-z0-9_]{3,50}$/.test(username)) {
+            return res.status(400).json({
+                message: 'Username must contain 3–50 letters, numbers, or underscores.'
+            });
+        }
+
+        if (password.length < 12 ||
+            Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(400).json({
+                message: 'Password must contain at least 12 characters and be no more than 72 bytes.'
+            });
+        }
+
+        // Ensure the unique username index exists before saving.
+        await User.init();
+
+        var passwordHash = await bcrypt.hash(password, 12);
+
+        var user = await User.create({
+            username: username,
+            passwordHash: passwordHash
+        });
+
+        return res.status(201).json({
+            message: 'Account created successfully.',
+            user: {
+                id: user._id,
+                username: user.username
+            }
+        });
+    } catch (err) {
+        if (err.code === 11000) {
+            return res.status(409).json({
+                message: 'Username is unavailable.'
+            });
+        }
+
+        next(err);
+    }
+});
+
+module.exports = router;
