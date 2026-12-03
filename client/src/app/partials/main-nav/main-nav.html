@@ -1,4 +1,15 @@
-<!-- Shared navigation-->
-<nav>
-  <a href="/">Campus Food Guide</a>
+<nav aria-label="Main navigation">
+  <a class="brand" routerLink="/">Campus Food Guide</a>
+
+  <div class="nav-links">
+    <a routerLink="/">Home</a>
+
+    @if (auth.user(); as user) {
+      <span class="username">Signed in as {{ user.username }}</span>
+      <button type="button" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    }
+  </div>
 </nav>

@@ -1,0 +1,54 @@
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.username {
+  color: white;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid white;
+  border-radius: 5px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: white;
+  color: #243746;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .username {
+    overflow-wrap: anywhere;
+  }
+}
