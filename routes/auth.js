@@ -3,6 +3,7 @@ var mongoose = require('mongoose');
 var bcrypt = require('bcryptjs');
 var jwt = require('jsonwebtoken');
 var User = require('../models/user');
+var requireAuth = require('../middleware/auth');
 
 var router = express.Router();
 
@@ -40,7 +41,6 @@ router.post('/register', async function(req, res, next) {
             });
         }
 
-        // Ensure the unique username index exists before saving.
         await User.init();
 
         var passwordHash = await bcrypt.hash(password, 12);
@@ -140,6 +140,16 @@ router.post('/login', async function(req, res, next) {
     } catch (err) {
         next(err);
     }
+});
+
+// Return the currently authenticated user.
+router.get('/me', requireAuth, function(req, res) {
+    res.json({
+        user: {
+            id: req.user._id,
+            username: req.user.username
+        }
+    });
 });
 
 module.exports = router;
