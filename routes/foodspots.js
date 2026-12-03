@@ -1,7 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var mongoose = require('mongoose');
-var FoodSpot = require('../models/foodspot');
+var requireAuth = require('../middleware/auth');
 
 router.get('/add', function(req, res) {
     res.render('addFoodSpot');
@@ -35,7 +35,7 @@ router.post('/add', async function(req, res) {
     }
 });
 
-router.get('/edit/:id', async function(req, res, next) {
+router.get('/edit/:id', requireAuth, async function(req, res, next) {
     try {
 
     // Gets the ID of the food spot
@@ -58,7 +58,7 @@ router.get('/edit/:id', async function(req, res, next) {
 
 //Updates an existing food spot
 
-router.post('/edit/:id', async function(req, res, next) {
+router.post('/edit/:id', requireAuth, async function(req, res, next) {
     try {
         var id = req.params.id;
 
@@ -89,10 +89,10 @@ router.post('/edit/:id', async function(req, res, next) {
     }
 });
 
-router.post('/delete/:id', async function(req, res, next) {
+router.post('/delete/:id', requireAuth, async function(req, res, next) {
     try {
         var id = req.params.id;
-        var result = await FoodSpot.findByIdAndDelete({ _id: id });
+        var result = await FoodSpot.deleteOne({ _id: id });
 
         if (result.deletedCount === 0) {
             return res.status(404).send('Food spot not found.');
@@ -104,7 +104,7 @@ router.post('/delete/:id', async function(req, res, next) {
     }
 });
 
-router.get('/api', async function(req, res, next) {
+router.get('/api', requireAuth, async function(req, res, next) {
     try {
         var foodSpotList = await FoodSpot.find();
         res.json(foodSpotList);
@@ -114,7 +114,7 @@ router.get('/api', async function(req, res, next) {
     }
 });
 
-router.post('/api', async function(req, res, next) {
+router.post('/api',  async function(req, res, next) {
     try {
         if(mongoose.connection.readyState !== 1) {
             return res.status(503).json({ error: 'Database unavailable. Please try again later.' });
@@ -144,7 +144,7 @@ router.post('/api', async function(req, res, next) {
 
 });
 
-router.put('/api/:id', async function(req, res, next) {
+router.put('/api/:id', requireAuth, async function(req, res, next) {
     try {
         var id = req.params.id;
 
@@ -183,7 +183,7 @@ router.put('/api/:id', async function(req, res, next) {
     }
 });
 
-router.delete('/api/:id', async function(req, res, next) {
+router.delete('/api/:id', requireAuth, async function(req, res, next) {
     try {
         var id = req.params.id;
         var result = await FoodSpot.findByIdAndDelete({ _id: id });

@@ -18,11 +18,11 @@
     <tbody>
         @for (foodSpot of foodSpots; track foodSpot._id) {
             <tr>
-                <td>@foodSpot.name</td>
-                <td>@foodSpot.location</td>
-                <td>@foodSpot.foodType</td>
-                <td>@foodSpot.priceRange</td>
-                <td>@foodSpot.rating</td>
+                <td>{{ foodSpot.name }}</td>
+                <td>{{ foodSpot.location }}</td>
+                <td>{{ foodSpot.foodType }}</td>
+                <td>{{ foodSpot.priceRange }}</td>
+                <td>{{ foodSpot.rating }}</td>
                 <td>
                     <button class="btn btn-primary btn-sm me-2" disabled>Edit</button>
                     <button class="btn btn-danger btn-sm" disabled>Delete</button>
