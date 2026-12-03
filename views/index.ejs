@@ -42,7 +42,10 @@
               <td><%= foodSpotList[i].priceRange %></td>
               <td><%= foodSpotList[i].rating %></td>
               <td>
-                <a href="/food-spots/edit/<%= foodSpotList[i]._id %>" class="btn btn-primary btn-sm">Edit</a>
+                <a href="/foodspots/edit/<%= foodSpotList[i]._id %>" class="btn btn-primary btn-sm">Edit</a>
+                <form method="POST" action="/foodspots/delete/<%= foodSpotList[i]._id %>" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this food spot?');">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
               </td>
             </tr>
           <% } %>

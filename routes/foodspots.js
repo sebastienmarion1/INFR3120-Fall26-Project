@@ -89,5 +89,20 @@ router.post('/edit/:id', async function(req, res, next) {
     }
 });
 
+router.post('/delete/:id', async function(req, res, next) {
+    try {
+        var id = req.params.id;
+        var result = await FoodSpot.findByIdAndDelete({ _id: id });
+
+        if (result.deletedCount === 0) {
+            return res.status(404).send('Food spot not found.');
+        }
+
+        res.redirect('/');
+    } catch (error) {
+        next(error);
+    }
+});
+
 
 module.exports = router;
