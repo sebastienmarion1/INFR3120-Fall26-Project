@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
+import { Login } from './pages/login/login';
 
-// Displays the home component when the site opens
 export const routes: Routes = [
-    { path: '', component: Home },
+  { path: '', component: Home, pathMatch: 'full' },
+  { path: 'login', component: Login }
 ];
