@@ -24,13 +24,14 @@
           <th>Type of Food</th>
           <th>Price Range</th>
           <th>Rating</th>
+          <th>Actions</th>
         </tr>
       </thead>
 
       <tbody>
         <% if (foodSpotList.length === 0) { %>
           <tr>
-            <td colspan="5">No food spots found.</td>
+            <td colspan="6">No food spots found.</td>
           </tr>
         <% } else { %>
           <% for (let i = 0; i < foodSpotList.length; i++) { %>
@@ -40,6 +41,9 @@
               <td><%= foodSpotList[i].foodType %></td>
               <td><%= foodSpotList[i].priceRange %></td>
               <td><%= foodSpotList[i].rating %></td>
+              <td>
+                <a href="/food-spots/edit/<%= foodSpotList[i]._id %>" class="btn btn-primary btn-sm">Edit</a>
+              </td>
             </tr>
           <% } %>
         <% } %>

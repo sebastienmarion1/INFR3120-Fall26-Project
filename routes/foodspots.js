@@ -35,4 +35,59 @@ router.post('/add', async function(req, res) {
     }
 });
 
+router.get('/edit/:id', async function(req, res, next) {
+    try {
+
+    // Gets the ID of the food spot
+    var id = req.params.id;
+    var foodSpotToEdit = await FoodSpot.findById(id);
+
+    if (!foodSpotToEdit) {
+        return res.status(404).send('Food spot not found.');
+    }
+
+    res.render('editFoodSpot', {
+        title: 'Edit Food Spot',
+        foodSpot: foodSpotToEdit
+    });
+
+    } catch(error) {
+        next(error);
+    }
+});
+
+//Updates an existing food spot
+
+router.post('/edit/:id', async function(req, res, next) {
+    try {
+        var id = req.params.id;
+
+        var updatedFoodSpot = {
+            name: req.body.name,
+            location: req.body.location,
+            foodType: req.body.foodType,
+            priceRange: req.body.priceRange
+        };
+
+        if (req.body.rating) {
+            updatedFoodSpot.rating = Number(req.body.rating);
+        }
+
+        var foodSpot = await FoodSpot.findByIdAndUpdate(
+            id,
+            updatedFoodSpot,
+            {runValidators: true}
+        );
+
+        if(!foodSpot) {
+            return res.status(404).send('Food spot not found.');
+        }
+
+        res.redirect('/');
+    } catch (error) {
+        next(error);
+    }
+});
+
+
 module.exports = router;
