@@ -104,5 +104,107 @@ router.post('/delete/:id', async function(req, res, next) {
     }
 });
 
+router.get('/api', async function(req, res, next) {
+    try {
+        var foodSpotList = await FoodSpot.find();
+        res.json(foodSpotList);
+
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.post('/api', async function(req, res, next) {
+    try {
+        if(mongoose.connection.readyState !== 1) {
+            return res.status(503).json({ error: 'Database unavailable. Please try again later.' });
+        }
+
+        var foodSpot = new FoodSpot({
+            name: req.body.name,
+            location: req.body.location,
+            foodType: req.body.foodType,
+            priceRange: req.body.priceRange,
+            rating: req.body.rating
+        });
+
+        await foodSpot.save();
+        
+        res.status(201).json(foodSpot);
+
+    } catch (error) {
+        if (error.name === 'ValidationError') {
+            return res.status(400).json({
+                message: error.message
+            });
+        }
+
+        next(error);
+    }
+
+});
+
+router.put('/api/:id', async function(req, res, next) {
+    try {
+        var id = req.params.id;
+
+        var updatedFoodSpot = {
+            name: req.body.name,
+            location: req.body.location,
+            foodType: req.body.foodType,
+            priceRange: req.body.priceRange,
+            rating: req.body.rating
+        };
+
+        var foodSpot = await FoodSpot.findByIdAndUpdate(
+            id,
+            updatedFoodSpot,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if(!foodSpot) {
+            return res.status(404).json({
+                message: 'Food spot not found.'
+            });
+        }
+
+        res.json(foodSpot);
+    } catch (error) {
+        if (error.name === 'CastError' ||error.name === 'ValidationError') {
+            return res.status(400).json({
+                message: error.message
+            });
+        }
+
+        next(error);
+    }
+});
+
+router.delete('/api/:id', async function(req, res, next) {
+    try {
+        var id = req.params.id;
+        var result = await FoodSpot.findByIdAndDelete({ _id: id });
+
+        if (result.deletedCount === 0) {
+            return res.status(404).json({
+                message: 'Food spot not found.'
+            });
+        }
+
+        res.json({
+            message: 'Food spot deleted successfully.'
+        });
+    } catch (error) {
+        if (error.name === 'CastError') {
+            return res.status(400).json({
+                message: 'Invalid food spot ID.'
+            });
+        }
+        next(error);
+    }
+});
 
 module.exports = router;
