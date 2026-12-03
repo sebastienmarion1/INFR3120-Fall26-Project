@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {CommonModule} from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 
 interface FoodSpot {
   _id: string;
@@ -13,12 +14,19 @@ interface FoodSpot {
 
 @Component({
   selector: 'app-foodspots',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './foodspots.html',
   styleUrls: ['./foodspots.css']
 })
 export class FoodSpots implements OnInit {
   foodSpots: FoodSpot[] = [];
+  newFoodSpot = {
+    name: '',
+    location: '',
+    foodType: '',
+    priceRange: '',
+    rating: 1
+  };
   
 
 
@@ -37,6 +45,25 @@ export class FoodSpots implements OnInit {
       },
       error: (error) => {
         console.error('Error fetching food spots:', error);
+      }
+    });
+  }
+
+  addFoodSpot(): void {
+    this.http.post<FoodSpot>(this.apiUrl, this.newFoodSpot).subscribe({
+      next: () => {
+        this.getFoodSpots();
+
+        this.newFoodSpot = {
+          name: '',
+          location: '',
+          foodType: '',
+          priceRange: '',
+          rating: 1
+        };
+      },
+      error: (error) => {
+        console.error('Error adding food spot:', error);
       }
     });
   }

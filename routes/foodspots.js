@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var mongoose = require('mongoose');
+var FoodSpot = require('../models/foodspot');
 var requireAuth = require('../middleware/auth');
 
 router.get('/add', function(req, res) {
@@ -104,7 +105,7 @@ router.post('/delete/:id', requireAuth, async function(req, res, next) {
     }
 });
 
-router.get('/api', requireAuth, async function(req, res, next) {
+router.get('/api', async function(req, res, next) {
     try {
         var foodSpotList = await FoodSpot.find();
         res.json(foodSpotList);

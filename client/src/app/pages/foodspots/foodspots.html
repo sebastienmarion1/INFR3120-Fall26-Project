@@ -3,6 +3,37 @@
 
   <p> Explore food spots around campus!</p>
 
+  <h3> Add a New Food Spot</h3>
+
+  <form (ngSubmit)="addFoodSpot()" #foodForm="ngForm">
+    <div class="mb-3">
+      <label for="name" class="form-label">Food Spot Name</label>
+      <input type="text" class="form-control" id="name" [(ngModel)]="newFoodSpot.name" name="name" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="location" class="form-label">Location</label>
+      <input type="text" class="form-control" id="location" [(ngModel)]="newFoodSpot.location" name="location" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="foodType" class="form-label">Type of Food</label>
+      <input type="text" class="form-control" id="foodType" [(ngModel)]="newFoodSpot.foodType" name="foodType" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="priceRange" class="form-label">Price Range</label>
+      <input type="text" class="form-control" id="priceRange" [(ngModel)]="newFoodSpot.priceRange" name="priceRange" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="rating" class="form-label">Rating (1-5)</label>
+      <input type="number" class="form-control" id="rating" [(ngModel)]="newFoodSpot.rating" name="rating" min="1" max="5">
+    </div>
+
+    <button type="submit" class="btn btn-success" [disabled]="foodForm.invalid">Add Food Spot</button>
+  </form>
+
   <table class="table table-striped table-bordered">
     <thead class="table-dark">
         <tr>
