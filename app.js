@@ -29,7 +29,7 @@ var authRouter = require('./routes/auth');
 
 var app = express();
 app.use(cors({
-  origin: 'http://localhost:4200', 
+  origin: ['http://localhost:4200', 'https://campus-food-guide-frontend.onrender.com']
 }));
 
 // view engine setup
