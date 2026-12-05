@@ -187,9 +187,9 @@ router.put('/api/:id', requireAuth, async function(req, res, next) {
 router.delete('/api/:id', requireAuth, async function(req, res, next) {
     try {
         var id = req.params.id;
-        var result = await FoodSpot.findByIdAndDelete({ _id: id });
+        var result = await FoodSpot.findByIdAndDelete( id);
 
-        if (result.deletedCount === 0) {
+        if (!result) {
             return res.status(404).json({
                 message: 'Food spot not found.'
             });

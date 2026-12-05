@@ -32,7 +32,7 @@ export class FoodSpots implements OnInit {
   
 
 
-  apiUrl = 'http://localhost:3000/foodspots/api';
+  apiUrl = 'https://campus-food-guide-backend.onrender.com/foodspots/api';
 
   constructor(
     private http: HttpClient,
