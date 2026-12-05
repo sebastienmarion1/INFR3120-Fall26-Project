@@ -34,7 +34,7 @@
     <button type="submit" class="btn btn-success" [disabled]="foodForm.invalid">Add Food Spot</button>
   </form>
 
-  @if (editingFoodSpot) {
+  @if (auth.user() && editingFoodSpot) {
     <div class="mt-4 mb-4">
         <h3> Edit Food Spot</h3>
 
