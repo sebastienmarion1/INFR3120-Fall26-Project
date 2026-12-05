@@ -1,0 +1,109 @@
+<div class="container mt-4">
+  <h2 class="mb-3"> Campus Food Guide</h2>
+
+  <p> Explore food spots around campus!</p>
+
+  <h3> Add a New Food Spot</h3>
+
+  <form (ngSubmit)="addFoodSpot()" #foodForm="ngForm">
+    <div class="mb-3">
+      <label for="name" class="form-label">Food Spot Name</label>
+      <input type="text" class="form-control" id="name" [(ngModel)]="newFoodSpot.name" name="name" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="location" class="form-label">Location</label>
+      <input type="text" class="form-control" id="location" [(ngModel)]="newFoodSpot.location" name="location" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="foodType" class="form-label">Type of Food</label>
+      <input type="text" class="form-control" id="foodType" [(ngModel)]="newFoodSpot.foodType" name="foodType" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="priceRange" class="form-label">Price Range</label>
+      <input type="text" class="form-control" id="priceRange" [(ngModel)]="newFoodSpot.priceRange" name="priceRange" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="rating" class="form-label">Rating (1-5)</label>
+      <input type="number" class="form-control" id="rating" [(ngModel)]="newFoodSpot.rating" name="rating" min="1" max="5">
+    </div>
+
+    <button type="submit" class="btn btn-success" [disabled]="foodForm.invalid">Add Food Spot</button>
+  </form>
+
+  @if (editingFoodSpot) {
+    <div class="mt-4 mb-4">
+        <h3> Edit Food Spot</h3>
+
+        <form (ngSubmit)="saveEdit()">
+
+            <div class="mb-3">
+                <label for="editName" class="form-label">Food Spot Name</label>
+                <input type="text" class="form-control" id="editName" [(ngModel)]="editingFoodSpot.name" name="editName" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="editLocation" class="form-label">Location</label>
+                <input type="text" class="form-control" id="editLocation" [(ngModel)]="editingFoodSpot.location" name="editLocation" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="editFoodType" class="form-label">Type of Food</label>
+                <input type="text" class="form-control" id="editFoodType" [(ngModel)]="editingFoodSpot.foodType" name="editFoodType" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="editPriceRange" class="form-label">Price Range</label>
+                <input type="text" class="form-control" id="editPriceRange" [(ngModel)]="editingFoodSpot.priceRange" name="editPriceRange" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="editRating" class="form-label">Rating (1-5)</label>
+                <input type="number" class="form-control" id="editRating" [(ngModel)]="editingFoodSpot.rating" name="editRating" min="1" max="5">
+            </div>
+
+            <button type="submit" class="btn btn-success me-2">Save Changes</button>
+            <button type="button" class="btn btn-secondary" (click)="editingFoodSpot = null">Cancel</button>    
+        </form>
+    </div>
+  } 
+
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Type of Food</th>
+            <th>Price Range</th>
+            <th>Rating</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @for (foodSpot of foodSpots; track foodSpot._id) {
+            <tr>
+                <td>{{ foodSpot.name }}</td>
+                <td>{{ foodSpot.location }}</td>
+                <td>{{ foodSpot.foodType }}</td>
+                <td>{{ foodSpot.priceRange }}</td>
+                <td>{{ foodSpot.rating }}</td>
+                <td>
+                    @if (auth.user()){
+                    <button class="btn btn-primary btn-sm me-2" (click)="startEdit(foodSpot)">Edit</button>
+                    <button class="btn btn-danger btn-sm" (click)="deleteFoodSpot(foodSpot)">Delete</button>
+                    }
+                </td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="6" class="text-center">No food spots found.</td>
+            </tr>
+        }
+    </tbody>
+  </table>
+</div>
+

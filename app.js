@@ -17,6 +17,7 @@ if (db.URI) {
 
 var createError = require('http-errors');
 var express = require('express');
+var cors = require('cors');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
@@ -27,6 +28,9 @@ var foodSpotsRouter = require('./routes/foodspots');
 var authRouter = require('./routes/auth');
 
 var app = express();
+app.use(cors({
+  origin: ['http://localhost:4200', 'https://campus-food-guide-frontend.onrender.com']
+}));
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
