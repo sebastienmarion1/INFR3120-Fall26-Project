@@ -29,18 +29,20 @@ export class AuthService {
   private http = inject(HttpClient);
   private tokenKey = 'campus-food-guide-token';
   private userState = signal<AuthUser | null>(null);
+  //public address of the express api
+  private apiUrl = 'https://campus-food-guide-backend.onrender.com/api/auth';
 
   readonly user = this.userState.asReadonly();
 
   register(username: string, password: string) {
-    return this.http.post<RegisterResponse>('/api/auth/register', {
-      username,
+    return this.http.post<RegisterResponse>(this.apiUrl + '/register', {
+        username,
       password
     });
   }
 
   login(username: string, password: string) {
-    return this.http.post<LoginResponse>('/api/auth/login', {
+    return this.http.post<LoginResponse>(this.apiUrl + '/login', {
       username,
       password
     }).pipe(
@@ -67,7 +69,7 @@ export class AuthService {
       Authorization: 'Bearer ' + token
     });
 
-    this.http.get<CurrentUserResponse>('/api/auth/me', {
+    this.http.get<CurrentUserResponse>(this.apiUrl + '/me', {
       headers
     }).subscribe({
       next: response => {
