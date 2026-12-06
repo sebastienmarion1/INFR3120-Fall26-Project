@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import {CommonModule} from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +21,9 @@ interface FoodSpot {
 })
 export class FoodSpots implements OnInit {
   foodSpots: FoodSpot[] = [];
+
+  loading = true;
+
   editingFoodSpot: FoodSpot | null = null;
   newFoodSpot = {
     name: '',
@@ -36,7 +39,8 @@ export class FoodSpots implements OnInit {
 
   constructor(
     private http: HttpClient,
-    public auth: AuthService
+    public auth: AuthService,
+    private changeDetector: ChangeDetectorRef
   ) {}
 
   getAuthHeaders(): HttpHeaders {
@@ -51,12 +55,16 @@ export class FoodSpots implements OnInit {
   }
 
   getFoodSpots(): void {
+    this.loading = true;
     this.http.get<FoodSpot[]>(this.apiUrl).subscribe({
       next: (data) => {
         this.foodSpots = data;
+        this.changeDetector.markForCheck();
+        this.loading = false;
       },
       error: (error) => {
         console.error('Error fetching food spots:', error);
+        this.loading = false;
       }
     });
   }
