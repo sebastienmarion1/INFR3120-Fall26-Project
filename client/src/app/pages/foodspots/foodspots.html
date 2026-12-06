@@ -100,7 +100,10 @@
             </tr>
         } @empty {
             <tr>
-                <td colspan="6" class="text-center">No food spots found.</td>
+                <td colspan="6" class="text-center">
+                    <!-- Display a loading message while food spots are being loaded, as they can sometimes take around 15 seconds-->
+                     @if (loading) { Loading food spots… } @else { No food spots found.}
+                </td>
             </tr>
         }
     </tbody>
